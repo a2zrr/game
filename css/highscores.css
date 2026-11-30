@@ -1,0 +1,70 @@
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+    margin: 0;
+    color: #e4e8f1;
+    background-color: #303c5b;
+    background-image:
+        linear-gradient(90deg, rgba(13, 20, 39, .12) 50%, transparent 50%),
+        linear-gradient(rgba(13, 20, 39, .12) 50%, transparent 50%);
+    background-size: 64px 64px;
+    font-family: "Courier New", monospace;
+    image-rendering: pixelated;
+}
+
+header {
+    min-height: 150px;
+    padding: 28px 54px;
+    color: #f0f2f7;
+    background: #465477;
+    border-top: 12px solid #293553;
+    border-bottom: 8px solid #26334e;
+    box-shadow: inset 0 -5px #59698a;
+}
+
+header h1 { margin: 6px 0; font-size: 32px; text-transform: uppercase; }
+header > p:last-child { margin: 8px 0; color: #c4cce0; }
+.eyebrow { color: #65c8a9; font-size: 13px; font-weight: bold; letter-spacing: 2px; }
+
+main {
+    width: min(900px, calc(100% - 80px));
+    min-height: 300px;
+    margin: 32px auto;
+    padding: 24px;
+    background: #26334f;
+    border: 8px solid #465477;
+    box-shadow: 0 8px 0 #1c2740;
+}
+
+.scores h2 { margin: 0 0 16px; color: #f0c782; font-size: 20px; text-transform: uppercase; }
+.scores ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: scores; }
+
+.score-card {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 92px;
+    padding: 14px 18px;
+    color: #f0e8dc;
+    background: #765640;
+    border: 4px solid #b5814e;
+    box-shadow: inset 0 -6px #583f35, 0 4px #202a43;
+    counter-increment: scores;
+}
+
+.rank { color: #f0c782; font-size: 24px; font-weight: bold; }
+.rank::before { content: "#"; }
+.player h3 { margin: 0 0 6px; font-size: 18px; }
+.player p { margin: 0; color: #d4c3ae; font-size: 13px; }
+.points { margin: 0; color: #f6d17e; font-size: 22px; font-weight: bold; }
+.points span { font-size: 12px; }
+
+@media (max-width: 700px) {
+    header { padding: 24px; }
+    main { width: calc(100% - 24px); margin: 14px auto; padding: 14px; }
+    .score-card { grid-template-columns: 32px 1fr; gap: 10px; }
+    .points { grid-column: 2; }
+}
