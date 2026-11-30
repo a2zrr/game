@@ -9,21 +9,21 @@ namespace UniScape
     public class Player
     {
         // Max distance moved in one go. A long frame gets split into small steps so the student
-        // can't skip over a wall, since walls are 40 px thick and the feet 24 px wide.
+        // can't skip over anything. The thinnest obstacle is the bin, 24 px wide.
         private const float MaxStepLength = 10f;
 
-        // Rectangles the feet can't go into. Only walls end up here, see WallCollisions.
-        private readonly IReadOnlyList<Rectangle> _walls;
+        // Rectangles the feet can't go into: walls and furniture, see MapCollisions.
+        private readonly IReadOnlyList<Rectangle> _obstacles;
 
         // Top-left corner of the sprite frame on screen
         public Vector2 Position { get; private set; }
         public Facing Facing { get; private set; } = Facing.Down;
 
-        // If no walls are given the student just walks freely
-        public Player(Vector2 startPosition, IReadOnlyList<Rectangle> walls = null)
+        // If no obstacles are given the student just walks freely
+        public Player(Vector2 startPosition, IReadOnlyList<Rectangle> obstacles = null)
         {
             Position = startPosition;
-            _walls = walls ?? Array.Empty<Rectangle>();
+            _obstacles = obstacles ?? Array.Empty<Rectangle>();
         }
 
         // move is the direction from the keyboard, like (1, 0) or (1, 1).
@@ -48,31 +48,31 @@ namespace UniScape
             }
         }
 
-        // Move on X first, then on Y. If a wall blocks one axis the other one still moves,
-        // so the student slides along the wall instead of stopping dead.
-        // Doing both axes at once could also let a diagonal step cut through a wall corner.
+        // Move on X first, then on Y. If something blocks one axis the other one still moves,
+        // so the student slides along it instead of stopping dead.
+        // Doing both axes at once could also let a diagonal step cut through a corner.
         private void MoveBy(Vector2 step)
         {
             float x = Position.X + step.X;
-            foreach (Rectangle wall in _walls)
+            foreach (Rectangle obstacle in _obstacles)
             {
-                if (FeetTouch(new Vector2(x, Position.Y), wall))
+                if (FeetTouch(new Vector2(x, Position.Y), obstacle))
                 {
-                    // Snap the feet against the wall on the side we came from
+                    // Snap the feet against it on the side we came from
                     x = step.X > 0
-                        ? wall.Left - Constants.PlayerFeetOffsetX - Constants.PlayerFeetWidth
-                        : wall.Right - Constants.PlayerFeetOffsetX;
+                        ? obstacle.Left - Constants.PlayerFeetOffsetX - Constants.PlayerFeetWidth
+                        : obstacle.Right - Constants.PlayerFeetOffsetX;
                 }
             }
 
             float y = Position.Y + step.Y;
-            foreach (Rectangle wall in _walls)
+            foreach (Rectangle obstacle in _obstacles)
             {
-                if (FeetTouch(new Vector2(x, y), wall))
+                if (FeetTouch(new Vector2(x, y), obstacle))
                 {
                     y = step.Y > 0
-                        ? wall.Top - Constants.PlayerFeetOffsetY - Constants.PlayerFeetHeight
-                        : wall.Bottom - Constants.PlayerFeetOffsetY;
+                        ? obstacle.Top - Constants.PlayerFeetOffsetY - Constants.PlayerFeetHeight
+                        : obstacle.Bottom - Constants.PlayerFeetOffsetY;
                 }
             }
 
@@ -82,15 +82,15 @@ namespace UniScape
             Position = new Vector2(x, y);
         }
 
-        // True if the feet overlap the wall when the frame is at position.
-        // Just touching an edge doesn't count, that's what lets the student walk along walls.
-        public static bool FeetTouch(Vector2 position, Rectangle wall)
+        // True if the feet overlap the obstacle when the frame is at position.
+        // Just touching an edge doesn't count, that's what lets the student walk along things.
+        public static bool FeetTouch(Vector2 position, Rectangle obstacle)
         {
             float left = position.X + Constants.PlayerFeetOffsetX;
             float top = position.Y + Constants.PlayerFeetOffsetY;
             float right = left + Constants.PlayerFeetWidth;
             float bottom = top + Constants.PlayerFeetHeight;
-            return left < wall.Right && right > wall.Left && top < wall.Bottom && bottom > wall.Top;
+            return left < obstacle.Right && right > obstacle.Left && top < obstacle.Bottom && bottom > obstacle.Top;
         }
 
         // Face along the bigger axis of the movement, a perfect diagonal counts as left or right

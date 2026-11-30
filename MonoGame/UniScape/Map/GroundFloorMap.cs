@@ -12,6 +12,24 @@ namespace UniScape.Map
         // It's at the end of the corridor, next to the stairs.
         public static readonly Vector2 PlayerStart = new Vector2(1000, 476);
 
+        // The three guards from floor.xml. Each one walks from (X, Y) to (ToX, ToY) and back.
+        public static readonly List<GuardRoute> Guards = new List<GuardRoute>
+        {
+            // from the exit doors down the hall to the corridor
+            new GuardRoute(600, 128, 600, 400),
+            // along the corridor
+            new GuardRoute(860, 560, 120, 560),
+            // between the desks of classroom A
+            new GuardRoute(120, 210, 330, 210),
+        };
+
+        // The security camera left of the exit, watching the hall. It's not in WallObjects
+        // because it moves, the game draws it on its own.
+        public static readonly List<Placement> Cameras = new List<Placement>
+        {
+            new Placement("camera", 522, 50),
+        };
+
         public static readonly List<Area> Ground = new List<Area>
         {
             // corridor tiles everywhere, wood in the two classrooms
@@ -118,7 +136,7 @@ namespace UniScape.Map
 
         public static readonly List<Placement> WallObjects = new List<Placement>
         {
-            // one whiteboard per classroom, the camera is left out for now
+            // one whiteboard per classroom, the camera is in the Cameras list above
             new Placement("board", 140, 50),
             new Placement("board", 960, 50),
         };

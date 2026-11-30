@@ -111,8 +111,8 @@ public class PlayerTests
     [Fact]
     public void Without_walls_nothing_blocks_the_student()
     {
-        // Without a wall list nothing blocks the player except the top of the screen.
-        // The real game passes WallCollisions.GroundFloor, see WallTests.
+        // Without obstacles nothing blocks the player except the top of the screen.
+        // The real game passes MapCollisions.GroundFloor, see WallTests.
         var player = new Player(new Vector2(80, 280));
         player.Update(new Vector2(0, -1), 1f); // 150 px up
         Assert.Equal(130, player.Position.Y, 3);

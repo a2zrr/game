@@ -4,8 +4,8 @@ using Microsoft.Xna.Framework;
 namespace UniScape.Map
 {
     // Says which wall pieces block the student and where they are.
-    // Only the walls section of the map is used. Furniture, wall objects, guards, cameras
-    // and items never block, even if assets.xml marks some of them as solid.
+    // Only the walls section of the map is used here, the furniture and the whiteboards
+    // are added on top of these in MapCollisions.
     public static class WallCollisions
     {
         // Same as assets.xml, where every wall piece is solid except wall_doorway, the open door.
