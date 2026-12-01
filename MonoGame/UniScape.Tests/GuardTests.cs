@@ -4,7 +4,7 @@ using UniScape;
 using UniScape.Map;
 using Xunit;
 
-// Guards patrolling and the camera turning. Nothing is detected yet, so we only test the movement.
+// Guards patrolling and the camera turning. Detection is tested in GameplayTests.
 public class GuardTests
 {
     private static void Run(Guard guard, float seconds)

@@ -4,12 +4,14 @@ using UniScape.Map;
 
 namespace UniScape
 {
-    // A guard walking back and forth on a straight line, with a flashlight.
-    // There's no detection yet: the guard just patrols and shows what it can see.
-    public class Guard
+    // A guard walking back and forth on a straight line with a flashlight.
+    // What it sees is its flashlight cone (see Watcher). When it notices the student it stops
+    // to look, and walks on once it has calmed down. Getting too close is also a catch.
+    public class Guard : Watcher
     {
         private readonly Vector2 _start;
         private readonly Vector2 _end;
+        private readonly float _speed;
         private bool _goingToEnd = true;
 
         // Top-left corner of the sprite frame on screen
@@ -20,19 +22,31 @@ namespace UniScape
 
         public Facing Facing => Player.FacingFor(Direction);
 
-        public Guard(GuardRoute route)
+        // Closer than this (touchDistance in game.xml, in pixels) and the student is caught
+        public float TouchDistance { get; }
+
+        public Guard(GuardRoute route, VisionSettings vision = null, float touchDistance = 25, float speed = Constants.GuardSpeed)
+            : base(vision ?? VisionSettings.GuardDefault)
         {
             _start = new Vector2(route.X, route.Y);
             _end = new Vector2(route.ToX, route.ToY);
+            _speed = speed;
+            TouchDistance = touchDistance;
             Position = _start;
             Direction = Vector2.Normalize(_end - _start);
         }
 
-        public void Update(float seconds)
+        public override void Update(float seconds)
         {
+            // Something caught its eye: it stands still and keeps looking that way
+            if (Suspicion > 0)
+            {
+                return;
+            }
+
             Vector2 target = _goingToEnd ? _end : _start;
             Vector2 toTarget = target - Position;
-            float step = Constants.GuardSpeed * seconds;
+            float step = _speed * seconds;
 
             if (toTarget.Length() <= step)
             {
@@ -49,15 +63,23 @@ namespace UniScape
             }
         }
 
+        // The middle of the guard's feet, compared with the student's feet for the touch
+        public Vector2 Feet => Position + new Vector2(Constants.GuardFrameWidth / 2f, Constants.GuardFrameHeight - 6);
+
+        public override bool Touches(Vector2 playerFeet)
+        {
+            return Vector2.Distance(Feet, playerFeet) <= TouchDistance;
+        }
+
         // Where the flashlight starts: the middle of the body, a bit forward
-        public Vector2 ConeTip()
+        public override Vector2 ConeTip()
         {
             Vector2 middle = Position + new Vector2(Constants.GuardFrameWidth / 2f, Constants.GuardFrameHeight / 2f + 4);
             return middle + Direction * 8;
         }
 
         // Angle of the flashlight in radians, 0 is right and it goes clockwise since Y goes down
-        public float ConeAngle()
+        public override float ConeAngle()
         {
             return MathF.Atan2(Direction.Y, Direction.X);
         }

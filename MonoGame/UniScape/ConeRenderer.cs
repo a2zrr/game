@@ -25,8 +25,9 @@ namespace UniScape
             };
         }
 
-        // Has to be called outside SpriteBatch.Begin / End
-        public void Draw(Texture2D cone, Vector2 tip, float angle, IReadOnlyList<Rectangle> walls)
+        // Has to be called outside SpriteBatch.Begin / End.
+        // alert goes from 0 to 1 and turns the light from its own colour to red.
+        public void Draw(Texture2D cone, Vector2 tip, float angle, IReadOnlyList<Rectangle> walls, float alert = 0)
         {
             Vector2[] outline = VisionCone.Outline(tip, angle, cone.Width, walls);
 
@@ -49,6 +50,10 @@ namespace UniScape
             _device.SamplerStates[0] = SamplerState.LinearClamp;
 
             _effect.Texture = cone;
+
+            // The texture colour is multiplied by this one. Cutting green and blue makes it red.
+            float fade = 1 - 0.75f * MathHelper.Clamp(alert, 0, 1);
+            _effect.DiffuseColor = new Vector3(1, fade, fade);
             foreach (EffectPass pass in _effect.CurrentTechnique.Passes)
             {
                 pass.Apply();

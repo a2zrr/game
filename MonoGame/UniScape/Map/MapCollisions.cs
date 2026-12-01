@@ -22,6 +22,10 @@ namespace UniScape.Map
             ["stairs"] = new Point(120, 120),
             ["exit"] = new Point(120, 100),
             ["board"] = new Point(160, 40),
+
+            // the two items, they don't block but we need their size to pick them up
+            ["key"] = new Point(24, 24),
+            ["coffee"] = new Point(24, 28),
         };
 
         // All the blocking rectangles of the ground floor, built once
@@ -46,9 +50,15 @@ namespace UniScape.Map
 
         private static List<Rectangle> BuildGroundFloor()
         {
-            var rectangles = new List<Rectangle>(WallCollisions.GroundFloor);
-            rectangles.AddRange(ObjectRectangles(GroundFloorMap.WallObjects));
-            rectangles.AddRange(ObjectRectangles(GroundFloorMap.Furniture));
+            return Build(WallCollisions.GroundFloor, GroundFloorMap.WallObjects, GroundFloorMap.Furniture);
+        }
+
+        // Same thing for any floor: the solid wall tiles, then the wall objects and the furniture
+        public static List<Rectangle> Build(IEnumerable<Rectangle> walls, IEnumerable<Placement> wallObjects, IEnumerable<Placement> furniture)
+        {
+            var rectangles = new List<Rectangle>(walls);
+            rectangles.AddRange(ObjectRectangles(wallObjects));
+            rectangles.AddRange(ObjectRectangles(furniture));
             return rectangles;
         }
     }

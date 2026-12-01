@@ -13,15 +13,33 @@ namespace UniScape
         private const float MaxStepLength = 10f;
 
         // Rectangles the feet can't go into: walls and furniture, see MapCollisions.
-        private readonly IReadOnlyList<Rectangle> _obstacles;
+        private IReadOnlyList<Rectangle> _obstacles;
 
         // Top-left corner of the sprite frame on screen
         public Vector2 Position { get; private set; }
         public Facing Facing { get; private set; } = Facing.Down;
 
+        // Walking speed in pixels per second, without coffee
+        public float Speed { get; }
+
+        // 1 is the normal speed. The coffee sets it to coffeeBoost / 100 (1.5) for a few seconds.
+        public float SpeedFactor { get; set; } = 1f;
+
+        // The middle of the feet box, the point guards and cameras look for and the touch is measured from
+        public Vector2 Feet => Position + new Vector2(
+            Constants.PlayerFeetOffsetX + Constants.PlayerFeetWidth / 2f,
+            Constants.PlayerFeetOffsetY + Constants.PlayerFeetHeight / 2f);
+
+        // The feet box on screen, used to pick up items and to use the stairs and the exit
+        public Rectangle FeetBox => new Rectangle(
+            (int)MathF.Round(Position.X) + Constants.PlayerFeetOffsetX,
+            (int)MathF.Round(Position.Y) + Constants.PlayerFeetOffsetY,
+            Constants.PlayerFeetWidth, Constants.PlayerFeetHeight);
+
         // If no obstacles are given the student just walks freely
-        public Player(Vector2 startPosition, IReadOnlyList<Rectangle> obstacles = null)
+        public Player(Vector2 startPosition, IReadOnlyList<Rectangle> obstacles = null, float speed = Constants.PlayerSpeed)
         {
+            Speed = speed;
             Position = startPosition;
             _obstacles = obstacles ?? Array.Empty<Rectangle>();
         }
@@ -39,13 +57,20 @@ namespace UniScape
 
             // Normalize so going diagonally isn't faster than going straight
             move.Normalize();
-            Vector2 step = move * Constants.PlayerSpeed * seconds;
+            Vector2 step = move * Speed * SpeedFactor * seconds;
 
             int pieces = Math.Max(1, (int)MathF.Ceiling(step.Length() / MaxStepLength));
             for (int i = 0; i < pieces; i++)
             {
                 MoveBy(step / pieces);
             }
+        }
+
+        // Puts the student somewhere else without walking, when they take the stairs
+        public void MoveTo(Vector2 position, IReadOnlyList<Rectangle> obstacles)
+        {
+            Position = position;
+            _obstacles = obstacles ?? Array.Empty<Rectangle>();
         }
 
         // Move on X first, then on Y. If something blocks one axis the other one still moves,

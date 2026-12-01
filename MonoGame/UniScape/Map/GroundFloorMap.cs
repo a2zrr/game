@@ -3,9 +3,11 @@ using Microsoft.Xna.Framework;
 
 namespace UniScape.Map
 {
-    // The ground floor, copied by hand from the positions in floor.xml. The XML isn't loaded.
-    // Only the decor that never moves is here, so no student, guards, key, coffee or camera.
-    // Each list keeps the floor.xml order because the drawing order depends on it.
+    // The ground floor (floor_0.xml in game.xml), copied by hand from the positions in floor.xml
+    // and the reference picture docs/floor_0_start.png. The floor XML isn't loaded.
+    // The decor lists only hold things that never move. The student, the guards, the camera
+    // and the items have their own lists. Each list keeps the floor.xml order because the
+    // drawing order depends on it.
     public static class GroundFloorMap
     {
         // Where the student spawns, same as the player entry in floor.xml.
@@ -28,6 +30,13 @@ namespace UniScape.Map
         public static readonly List<Placement> Cameras = new List<Placement>
         {
             new Placement("camera", 522, 50),
+        };
+
+        // The key opens the exit doors, the coffee makes the student faster for a while
+        public static readonly List<Placement> Items = new List<Placement>
+        {
+            new Placement("key", 300, 150),     // classroom A, next to the teacher desk
+            new Placement("coffee", 1094, 262), // classroom B, between the desks
         };
 
         public static readonly List<Area> Ground = new List<Area>
@@ -180,6 +189,25 @@ namespace UniScape.Map
             new Placement("vending_machine", 1086, 400),
             new Placement("bin", 1140, 444),
             new Placement("stairs", 1100, 532),
+        };
+
+        // Everything above as one floor. It has to stay last: static fields are set in the
+        // order they're written, so the lists above already exist when this one is built.
+        public static readonly FloorMap Floor = new FloorMap
+        {
+            Number = 0,
+            File = "floor_0.xml",
+            Name = "GROUND FLOOR",
+            PlayerStart = PlayerStart,
+            StairsArrival = PlayerStart,
+            Ground = Ground,
+            Effects = Effects,
+            Walls = Walls,
+            WallObjects = WallObjects,
+            Furniture = Furniture,
+            Items = Items,
+            Guards = Guards,
+            Cameras = Cameras,
         };
     }
 }
