@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<saves
+    xmlns="http://www.univ-grenoble-alpes.fr/l3miage/game"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.univ-grenoble-alpes.fr/l3miage/game ../xsd/save.xsd"
+>
+
+  <partie id="game-001" playerName="Alex" date="2026-11-20" score="02:05:250" />
+  
+  <partie id="game-002"  playerName="Alex" date="2026-11-24" score="01:38:750" />
+
+</saves>
