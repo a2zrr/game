@@ -39,7 +39,6 @@
     <attribute name="id" type="ID" use="required"/>
     <attribute name="date" type="date" use="required"/>
     <attribute name="score" type="xs:GameTime" use="required"/>
-    <attribute name="result" type="string" use="required"/>
     <attribute name="saveFile" type="string" use="required"/>
   </complexType>
 

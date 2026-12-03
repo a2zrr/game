@@ -47,7 +47,6 @@
                 <h3><xsl:value-of select="@date"/></h3>
             </div>
             <p class="score"><xsl:value-of select="@score"/><span> temps</span></p>
-            <p class="result {@result}"><xsl:value-of select="@result"/></p>
             
         </li>
     </xsl:template>

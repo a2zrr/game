@@ -22,7 +22,7 @@
                     <section class="scores">
                         <h2>Classement</h2>
                         <ol>
-                            <xsl:apply-templates select="g:saves/g:partie[@result = 'won']">
+                            <xsl:apply-templates select="g:saves/g:partie">
                                 <xsl:sort select="@score" data-type="text" order="ascending"/>
                             </xsl:apply-templates>
                         </ol>

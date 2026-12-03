@@ -5,12 +5,8 @@
     xsi:schemaLocation="http://www.univ-grenoble-alpes.fr/l3miage/game ../xsd/save.xsd"
 >
 
-  <partie id="game-001" playerId="player-001" playerName="Alex" date="2026-11-20" score="02:05:250" result="won">
-    <state floor="Floor 0" x="120" y="240" lives="3" coffeeCount="1" keys="0"/>
-  </partie>
-
-  <partie id="game-002" playerId="player-001" playerName="Alex" date="2026-11-24" score="01:38:750" result="lost">
-    <state floor="Floor 0" x="340" y="180" lives="0" coffeeCount="2" keys="1"/>
-  </partie>
+  <partie id="game-001" playerName="Alex" date="2026-11-20" score="02:05:250" />
+  
+  <partie id="game-002"  playerName="Alex" date="2026-11-24" score="01:38:750" />
 
 </saves>
