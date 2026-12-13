@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="UniScape/UniScape.csproj" />
+  <Project Path="ValidationUniScape/ValidationUniScape.csproj" />
+</Solution>

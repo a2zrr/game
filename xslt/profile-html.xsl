@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <xsl:stylesheet version="1.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:g="http://www.univ-grenoble-alpes.fr/l3miage/game"
@@ -6,11 +7,14 @@
 
     <xsl:output method="html" encoding="UTF-8"/>
 
+    <!-- nom du joueur, donne par le programme C#-->
+    <xsl:param name="playerName"/>
+
     <xsl:template match="/">
         <html>
             <head>
-                <title>Profil du joueur</title>
-                <link rel="stylesheet" href="css/profile.css"/>
+                <title>Profil de <xsl:value-of select="$playerName"/></title>
+                <link rel="stylesheet" href="../css/profile.css"/>
             </head>
             <body>
                 <xsl:apply-templates select="g:profile"/>
@@ -26,7 +30,7 @@
         </header>
         <main>
             <section class="player">
-                <img src="../UniScape_assets/png/player.png" alt="Personnage du jeu"/>
+                <img src="../UniScape/Content/png/player.png"/>
                 <div>
                     <p class="eyebrow">JOUEUR</p>
                     <h2><xsl:value-of select="g:player/g:name"/></h2>
@@ -43,11 +47,12 @@
 
     <xsl:template match="g:partie">
         <li class="game">
-            <div><p class="eyebrow">PARTIE</p>
+            <div>
+                <p class="eyebrow">PARTIE <xsl:value-of select="@id"/></p>
                 <h3><xsl:value-of select="@date"/></h3>
             </div>
             <p class="score"><xsl:value-of select="@score"/><span> temps</span></p>
-            
+            <p class="result {@result}"><xsl:value-of select="@result"/></p>
         </li>
     </xsl:template>
 

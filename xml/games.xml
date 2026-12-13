@@ -1,0 +1,12 @@
+<games xmlns:g="http://www.univ-grenoble-alpes.fr/l3miage/game">
+  <game id="game-001">
+    <player file="profiles/Alex.xml">Alex</player>
+    <date>2026-11-20</date>
+    <score>02:05:250</score>
+  </game>
+  <game id="game-002">
+    <player file="profiles/Alex.xml">Alex</player>
+    <date>2026-11-24</date>
+    <score>01:38:750</score>
+  </game>
+</games>

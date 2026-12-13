@@ -5,8 +5,6 @@
            targetNamespace="http://www.univ-grenoble-alpes.fr/l3miage/game"
            elementFormDefault="qualified">
 
-
-
   <xs:element name="assets" type="Assets"/>
 
   <xs:complexType name="Assets">
@@ -28,9 +26,7 @@
     <xs:attribute name="solid" type="xs:boolean" default="false"/>
   </xs:complexType>
 
-
-
-  <!-- The 32 asset names -->
+  <!-- The 30 asset names -->
   <xs:simpleType name="AssetName">
     <xs:restriction base="xs:string">
       <xs:enumeration value="bench"/>
@@ -47,8 +43,6 @@
       <xs:enumeration value="fx_flashlight_cone"/>
       <xs:enumeration value="fx_lamp_pool"/>
       <xs:enumeration value="fx_moonlight"/>
-      <xs:enumeration value="fx_shadow_east"/>
-      <xs:enumeration value="fx_shadow_south"/>
       <xs:enumeration value="guard"/>
       <xs:enumeration value="key"/>
       <xs:enumeration value="lockers"/>
@@ -68,8 +62,6 @@
     </xs:restriction>
   </xs:simpleType>
 
-
-  
 
   <!-- The collision box in pixel-->
   <xs:complexType name="Footprint">

@@ -1,0 +1,266 @@
+@startuml classes
+title UniScape - diagramme de classes
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "Jeu (MonoGame)" {
+  class MyGame <<Game>> {
+    - _etat : EtatJeu
+    - _reglages : GameSettings
+    - _niveau : Niveau
+    + LoadContent()
+    + Update(gameTime)
+    + Draw(gameTime)
+    - DemarrerPartie(nom)
+    - FinDePartie(resultat)
+  }
+
+  enum EtatJeu {
+    Menu
+    Scores
+    Jeu
+    Pause
+    Perdu
+    Gagne
+  }
+
+  class Niveau {
+    - _solides : List<Rectangle>
+    - _nom : string
+    + MettreAJour(dt, facteur) : bool
+    + RamasserItems() : List<TypeItem>
+    + JoueurSurEscalier() : bool
+    + JoueurSurSortie() : bool
+    + Dessiner(spriteBatch)
+  }
+
+  class Sprite {
+    - _texture : Texture2D
+    # _position : Vector2
+    - _size : int
+    - _hauteur : int
+    - _cadre : Rectangle
+    + Draw(spriteBatch)
+  }
+
+  class GameObject {
+    - _vitesse : Vector2
+    # _direction : Vector2
+    - _vitesseMax : float
+    - _speedAcc : float
+    - _speedDec : float
+    - _zoneCollision : Rectangle
+    # Deplacer(dt, obstacles, facteur)
+  }
+
+  class Player {
+    + MettreAJour(dt, obstacles, facteur)
+  }
+
+  class Creature {
+    - _type : TypeCreature
+    - _portee : float
+    - _tempsVu : float
+    + MettreAJour(dt, obstacles, murs, centre) : bool
+    - Voit(cible, murs) : bool
+    + DessinerCone(spriteBatch)
+  }
+
+  enum TypeCreature {
+    Gardien
+    Camera
+  }
+
+  class Item {
+    - _type : TypeItem
+    + _Pris : bool
+  }
+
+  enum TypeItem {
+    Cle
+    Cafe
+  }
+
+  class Collisions <<static>> {
+    + {static} SolidesDe(etage, assets) : List<Rectangle>
+  }
+
+  class PolicePixel {
+    + Ecrire(sb, texte, x, y, couleur, echelle)
+    + EcrireCentre(sb, texte, y, couleur, echelle)
+  }
+
+  MyGame --> EtatJeu
+  MyGame *-- "0..1" Niveau
+  Niveau *-- "1" Player
+  Niveau *-- "0..*" Creature
+  Niveau *-- "0..*" Item
+  Niveau *-- "0..*" Sprite
+  Sprite <|-- GameObject
+  GameObject <|-- Player
+  GameObject <|-- Creature
+  Sprite <|-- Item
+  Creature --> TypeCreature
+  Item --> TypeItem
+  MyGame *-- "1" PolicePixel
+  Niveau ..> Collisions
+}
+
+package "Donnees XML" {
+  class GameSettings <<XML game.xml>> {
+    + _Etages : List<FichierEtage>
+    + _Joueur : ParametresJoueur
+    + _Garde : ParametresGarde
+    + _Camera : ParametresCamera
+  }
+  class FichierEtage {
+    + _Fichier : string <<init>>
+  }
+  class ParametresJoueur {
+    + _Vitesse : int <<init>>
+    + _BoostCafe : int <<init>>
+    + _DureeCafe : int <<init>>
+  }
+  class ParametresGarde {
+    + _Vitesse : int <<init>>
+    + _Portee : int <<init>>
+    + _Angle : double <<init>>
+  }
+  class ParametresCamera {
+    + _Portee : int <<init>>
+    + _Angle : double <<init>>
+  }
+
+  class Floor <<XML floor_n.xml>> {
+    + _Nom : string <<init>>
+    + _Sol : List<Zone>
+    + _Effets : List<Placement>
+    + _Murs : List<Placement>
+    + _ObjetsMur : List<Placement>
+    + _Salles : List<Salle>
+    + _Couloir : List<Placement>
+    + _Objets : List<Placement>
+    + _Personnages : Personnages
+  }
+  class Placement {
+    + _Asset : string
+    + _X : int
+    + _Y : int
+  }
+  class Zone {
+    + _Colonnes : int
+    + _Lignes : int
+  }
+  class PlacementGarde {
+    + _ToX : int
+    + _ToY : int
+  }
+  class Salle {
+    + _Nom : string
+    + _Meubles : List<Placement>
+  }
+  class PlacementJoueur {
+    + _Direction : string
+  }
+  class Personnages {
+    + _Joueur : PlacementJoueur
+    + _Gardes : List<PlacementGarde>
+  }
+
+  class Profile <<XML profiles/nom.xml>> {
+    + _Joueur : Joueur
+    + _Parties : List<Partie>
+    + AjouterPartie(partie)
+  }
+  class Joueur {
+    + _Id : string <<init>>
+    + _Created : string <<init>>
+    + _Name : string <<set, verifie>>
+  }
+  class Partie {
+    + _Id : string <<init>>
+    + _Date : string <<init>>
+    + _Resultat : Resultat <<init>>
+    + _Score : string <<init>>
+  }
+  enum Resultat {
+    Gagnee  [won]
+    Perdue  [lost]
+  }
+
+  class InfoAsset {
+    + _Largeur : int
+    + _Hauteur : int
+    + _Solide : bool
+    + _Empreinte : Rectangle
+  }
+  class LecteurAssets <<static, XmlReader>> {
+    + {static} Lire(chemin) : Dictionary
+  }
+  class SauvegardeDOM <<DOM + XPath>> {
+    + MeilleuresParties(n) : List<PartieGagnee>
+    + ProchainId() : string
+    + AjouterPartie(...)
+    + {static} ProfilExiste(nom) : bool
+  }
+  class PartieGagnee {
+    + Nom : string
+    + Date : string
+    + Score : string
+  }
+  class GestionnaireSauvegarde <<static>> {
+    + {static} EnregistrerPartie(nom, score, resultat)
+    + {static} CreerProfil(nom)
+  }
+  class Fichiers <<static>> {
+    + {static} NS : string
+    + {static} Xml(nom) : string
+  }
+
+  GameSettings *-- "0..*" FichierEtage
+  GameSettings *-- "1" ParametresJoueur
+  GameSettings *-- "1" ParametresGarde
+  GameSettings *-- "1" ParametresCamera
+  Floor *-- "0..*" Zone
+  Floor *-- "0..*" Placement
+  Floor *-- "0..*" Salle
+  Floor *-- "1" Personnages
+  Zone --|> Placement
+  PlacementGarde --|> Placement
+  PlacementJoueur --|> Placement
+  Salle *-- "0..*" Placement
+  Personnages *-- "1" PlacementJoueur
+  Personnages *-- "0..*" PlacementGarde
+  Profile *-- "1" Joueur
+  Profile *-- "0..*" Partie
+  Partie --> Resultat
+  SauvegardeDOM ..> Fichiers
+  SauvegardeDOM ..> PartieGagnee
+  GestionnaireSauvegarde ..> SauvegardeDOM
+  GestionnaireSauvegarde ..> Profile
+}
+
+package "Xml (cours)" {
+  class "XMLManager<T>" as XMLManager {
+    + Load(path) : T
+    + Save(path, obj, ns)
+  }
+  class DOM2Xpath {
+    + getXPath(prefix, ns, expression) : XmlNodeList
+  }
+  class XMLUtils <<static>> {
+    + {static} ValidateXmlFile(ns, xsd, xml)
+    + {static} XslTransform(xml, xslt, sortie, ...)
+  }
+}
+
+SauvegardeDOM *-- "1" DOM2Xpath
+MyGame ..> LecteurAssets
+MyGame ..> XMLManager
+MyGame ..> XMLUtils
+MyGame ..> GestionnaireSauvegarde
+MyGame ..> SauvegardeDOM
+Niveau ..> Floor
+LecteurAssets ..> InfoAsset
+@enduml

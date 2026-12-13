@@ -1,45 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<schema xmlns="http://www.w3.org/2001/XMLSchema"
-           xmlns:xs="http://www.univ-grenoble-alpes.fr/l3miage/game"
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://www.univ-grenoble-alpes.fr/l3miage/game"
            targetNamespace="http://www.univ-grenoble-alpes.fr/l3miage/game"
            elementFormDefault="qualified">
 
-  <element name="profile" type="xs:Profile"/>
+  <xs:element name="profile" type="Profile"/>
 
-  <!-- le timer là c'est le score de la partie jouée avec format de  : MM/SS/fff (minutes:seconds:milisecondes) -->
-  <simpleType name="GameTime">
-    <restriction base="string">
-      <pattern value="[0-9]{2,}:[0-5][0-9]:[0-9]{3}"/>
-    </restriction>
-  </simpleType>
+  <!-- le timer -->
+  <xs:simpleType name="GameTime">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{2,}:[0-5][0-9]:[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
 
-  <complexType name="Profile">
-    <sequence>
-      <element name="player" type="xs:Player"/>
-      <element name="parties" type="xs:Parties"/>
-    </sequence>
-  </complexType>
+  <!-- resultat d une partie-->
+  <xs:simpleType name="GameResult">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="won"/>
+      <xs:enumeration value="lost"/>
+    </xs:restriction>
+  </xs:simpleType>
 
-  <complexType name="Player">
-    <sequence>
-      <element name="name" type="string"/>
-      <element name="created" type="date"/>
-    </sequence>
-    <attribute name="id" type="ID" use="required"/>
-  </complexType>
+  <xs:complexType name="Profile">
+    <xs:sequence>
+      <xs:element name="player" type="Player"/>
+      <xs:element name="parties" type="Parties"/>
+    </xs:sequence>
+  </xs:complexType>
 
-  <complexType name="Parties">
-    <sequence>
-      <element name="partie" type="xs:Party" minOccurs="0" maxOccurs="unbounded"/>
-    </sequence>
-  </complexType>
+  <xs:complexType name="Player">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="created" type="xs:date"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
 
-  <complexType name="Party">
-    <attribute name="id" type="ID" use="required"/>
-    <attribute name="date" type="date" use="required"/>
-    <attribute name="score" type="xs:GameTime" use="required"/>
-    <attribute name="saveFile" type="string" use="required"/>
-  </complexType>
+  <xs:complexType name="Parties">
+    <xs:sequence>
+      <xs:element name="partie" type="Party" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
 
-</schema>
+  <xs:complexType name="Party">
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="date" type="xs:date" use="required"/>
+    <xs:attribute name="score" type="GameTime" use="required"/>
+    <xs:attribute name="result" type="GameResult" use="required"/>
+    <xs:attribute name="saveFile" type="xs:string" use="required"/>
+  </xs:complexType>
+
+</xs:schema>

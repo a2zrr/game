@@ -10,37 +10,37 @@
         <html>
             <head>
                 <title>Meilleurs scores</title>
-                <link rel="stylesheet" href="css/highscores.css"/>
+                <link rel="stylesheet" href="../css/highscores.css"/>
             </head>
             <body>
                 <header>
                     <p class="eyebrow">UNISCAPE</p>
                     <h1>Meilleurs scores</h1>
-                    <p>Les meilleures parties jouées sur le campus.</p>
+                    <p>Les meilleures parties gagnées sur le campus.</p>
                 </header>
                 <main>
                     <section class="scores">
                         <h2>Classement</h2>
                         <ol>
-                            <xsl:apply-templates select="g:saves/g:partie">
+                            <!-- on trie les parties gagnees par temps, puis on ne garde que les 10 premieres -->
+                            <xsl:for-each select="g:saves/g:partie[@result='won']">
                                 <xsl:sort select="@score" data-type="text" order="ascending"/>
-                            </xsl:apply-templates>
+                                <xsl:if test="position() &lt;= 10">
+                                    <li class="score-card">
+                                        <span class="rank"><xsl:value-of select="position()"/></span>
+                                        <div class="player">
+                                            <h3><xsl:value-of select="@playerName"/></h3>
+                                            <p><xsl:value-of select="@date"/></p>
+                                        </div>
+                                        <p class="points"><xsl:value-of select="@score"/><span> temps</span></p>
+                                    </li>
+                                </xsl:if>
+                            </xsl:for-each>
                         </ol>
                     </section>
                 </main>
             </body>
         </html>
-    </xsl:template>
-
-    <xsl:template match="g:partie">
-        <li class="score-card">
-            <span class="rank"><xsl:value-of select="position()"/></span>
-            <div class="player">
-                <h3><xsl:value-of select="@playerName"/></h3>
-                <p><xsl:value-of select="@date"/></p>
-            </div>
-            <p class="points"><xsl:value-of select="@score"/><span> temps</span></p>
-        </li>
     </xsl:template>
 
 </xsl:stylesheet>

@@ -6,7 +6,6 @@
        name="Floor 0"
 >
 
-
     <ground>
         <area asset="floor_corridor" x="0" y="0" columns="32" rows="18"/>
         <area asset="floor_classroom" x="40" y="0" columns="9" rows="11"/>
@@ -16,32 +15,20 @@
 
     <effects>
 
-        <effect asset="fx_shadow_south" x="40" y="100"/>
-        <effect asset="fx_shadow_south" x="440" y="100" />
-        <effect asset="fx_shadow_south" x="840" y="100" />
-        <effect asset="fx_shadow_south" x="40" y="460" />
-        <effect asset="fx_shadow_south" x="800" y="460" />
-
-        <effect asset="fx_shadow_east" x="40" y="100" />
-        <effect asset="fx_shadow_east" x="440" y="100" />
-        <effect asset="fx_shadow_east" x="840" y="100" />
-        <effect asset="fx_shadow_east" x="40" y="460" />
-
-        <effect asset="fx_moonlight" x="76" y="100"/>
-        <effect asset="fx_moonlight" x="316" y="100"/>
-        <effect asset="fx_moonlight" x="476" y="100"/>
-        <effect asset="fx_moonlight" x="716" y="100"/>
-        <effect asset="fx_moonlight" x="876" y="100"/>
-        <effect asset="fx_moonlight" x="1156" y="100"/>
-
-        <effect asset="fx_moonlight" x="566" y="100"/>
-        <effect asset="fx_moonlight" x="616" y="100"/>
-
+        <!-- lumieres -->
+        <effect asset="fx_lamp_pool" x="520" y="176"/>
         <effect asset="fx_lamp_pool" x="120" y="502"/>
         <effect asset="fx_lamp_pool" x="510" y="510"/>
-        <effect asset="fx_lamp_pool" x="920" y="502"/>
-        <effect asset="fx_lamp_pool" x="510" y="190"/>
-
+        <effect asset="fx_lamp_pool" x="917" y="502"/>
+        <effect asset="fx_moonlight" x="317" y="103"/>
+        <effect asset="fx_moonlight" x="1157" y="102"/>
+        <effect asset="fx_moonlight" x="877" y="102"/>
+        <effect asset="fx_moonlight" x="477" y="103"/>
+        <effect asset="fx_moonlight" x="716" y="102"/>
+        <effect asset="fx_moonlight" x="77" y="102"/>
+        <effect asset="fx_moonlight" x="617" y="102"/>
+        <effect asset="fx_moonlight" x="565" y="100"/>
+        <effect asset="fx_moonlight" x="574" y="248"/>
 
     </effects>
 
@@ -174,7 +161,7 @@
 
     <characters>
 
-        <player asset="player" x="1000" y="476" />
+        <player asset="player" x="1170" y="476" direction="left"/>
 
         <guard asset="guard" x="600" y="128"  toX="600" toY="400"/>
 

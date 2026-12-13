@@ -6,26 +6,21 @@
     xsi:schemaLocation="http://www.univ-grenoble-alpes.fr/l3miage/game ../xsd/game.xsd"
 >
 
-    <!-- the floors-->
-     <!-- i need to fix this later : here i can put any string for exemple file="test.java"-->
+    <!-- the floors , in the order of play -->
     <floors>
         <floor file="floor_1.xml"/>
         <floor file="floor_0.xml"/>
     </floors>
 
+    <!-- speed : pixels per second
+         coffee gives 150 % of the normal speed for 5 seconds -->
+    <player speed="160" coffeeBoost="150" coffeeTime="5"/>
 
-    <!-- coffee gives 150 % of the normal speed (1.5 times faster) for 5 seconds. 
-     the speed we will modify it when we have a playable game cuz i dont know what the best value is -->
-    <player speed="1" coffeeBoost="150" coffeeTime="5"/>
+    <!-- the guards : what they see is exactly their flashlight cone
+         suspicionTime : 600 milliseconds in the cone = caught nd touchDistance : 25 pixels = caught-->
+    <guard speed="60" visionRange="220" visionAngle="30" suspicionTime="600" touchDistance="25"/>
 
-
-    <!-- the guards : what they see is exactly their flashlight cone 
-         600 milliseconds in the cone = caught or if u where 25 pixels away-->
-    <guard speed="1" visionRange="220" visionAngle="30" suspicionTime="600" touchDistance="25"/>
-
-
-    <!-- the security cameras : 1000 milliseconds in the cone = caught -->
+    <!-- the security cameras -->
     <camera visionRange="220" visionAngle="30" suspicionTime="1000"/>
-
 
 </game>

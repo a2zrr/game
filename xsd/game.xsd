@@ -8,7 +8,6 @@
 
   <xs:element name="game" type="Game"/>
 
-
   <xs:complexType name="Game">
     <xs:sequence>
       <xs:element name="floors" type="Floors"/>
@@ -18,8 +17,6 @@
     </xs:sequence>
   </xs:complexType>
 
-
-
   <!-- the floors -->
   <xs:complexType name="Floors">
     <xs:sequence>
@@ -27,16 +24,21 @@
     </xs:sequence>
   </xs:complexType>
 
-  <!-- one floor file -->
+  <!-- one floor file-->
   <xs:complexType name="FloorFile">
-    <xs:attribute name="file" type="xs:string" use="required" />
+    <xs:attribute name="file" type="FloorFileName" use="required" />
   </xs:complexType>
 
+  <xs:simpleType name="FloorFileName">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="floor_[0-9]+\.xml"/>
+    </xs:restriction>
+  </xs:simpleType>
 
   <!-- the student -->
   <xs:complexType name="PlayerSettings">
     <xs:attribute name="speed" type="xs:positiveInteger" use="required"/>          <!-- pixels per second -->
-    <xs:attribute name="coffeeBoost" type= "xs:positiveInteger" use="required"/>   <!-- percent of the normal speed (150 = 1.5 times faster) -->
+    <xs:attribute name="coffeeBoost" type= "xs:positiveInteger" use="required"/>   <!-- percent of the normal speed-->
     <xs:attribute name="coffeeTime" type="xs:positiveInteger" use="required"/>     <!-- seconds -->
   </xs:complexType>
 
@@ -64,7 +66,4 @@
     </xs:restriction>
   </xs:simpleType>
   
-
- 
-
 </xs:schema>

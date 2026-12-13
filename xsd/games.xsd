@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <xs:element name="games" type="Games"/>
+
+  <xs:simpleType name="GameTime">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{2,}:[0-5][0-9]:[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="Games">
+    <xs:sequence>
+      <xs:element name="game" type="Game" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Game">
+    <xs:sequence>
+      <xs:element name="player" type="Player"/>
+      <xs:element name="date" type="xs:date"/>
+      <xs:element name="score" type="GameTime"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <!-- le nom du joueur , avec le chemin de son fichier de profil en attribut -->
+  <xs:complexType name="Player">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="file" type="xs:string" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+</xs:schema>

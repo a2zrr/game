@@ -9,7 +9,7 @@
 
   <xs:element name="floor" type="Floor"/>
 
-  <!--la racine-->
+  <!-- la racine -->
   <xs:complexType name="Floor">
     <xs:sequence>
       <xs:element name="ground" type="Ground"/>
@@ -25,25 +25,30 @@
   </xs:complexType>
 
 
+  <!-- Familles d'assets -->
 
+  <!-- le sol : floor_corridor et floor_classroom -->
   <xs:simpleType name="GroundAsset">
     <xs:restriction base="AssetName">
       <xs:pattern value="floor_.*"/>
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- les lumieres -->
   <xs:simpleType name="EffectAsset">
     <xs:restriction base="AssetName">
       <xs:pattern value="fx_.*"/>
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- les morceaux de mur -->
   <xs:simpleType name="WallAsset">
     <xs:restriction base="AssetName">
       <xs:pattern value="wall_.*"/>
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- les objets accroches au mur -->
   <xs:simpleType name="WallObjectAsset">
     <xs:restriction base="AssetName">
       <xs:enumeration value="board"/>
@@ -51,6 +56,7 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- les meubles posés au sol -->
   <xs:simpleType name="FurnitureAsset">
     <xs:restriction base="AssetName">
       <xs:enumeration value="desk"/>
@@ -66,6 +72,7 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- les objets que le joueur ramasse -->
   <xs:simpleType name="ItemAsset">
     <xs:restriction base="AssetName">
       <xs:enumeration value="key"/>
@@ -73,12 +80,14 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- l'étudiant -->
   <xs:simpleType name="PlayerAsset">
     <xs:restriction base="AssetName">
       <xs:enumeration value="player"/>
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- les gardiens -->
   <xs:simpleType name="GuardAsset">
     <xs:restriction base="AssetName">
       <xs:enumeration value="guard"/>
@@ -86,16 +95,18 @@
   </xs:simpleType>
 
 
-  <!--  placement des objets  -->
+  <!-- Placement des objets -->
 
-  
+  <!-- x, y = coin en haut à gauche de l'image -->
+
   <xs:complexType name="Placement">
     <xs:attribute name="asset" type="AssetName" use="required"/>
     <xs:attribute name="x" type="xs:nonNegativeInteger" use="required"/>
     <xs:attribute name="y" type="xs:nonNegativeInteger" use="required"/>
   </xs:complexType>
 
-  
+
+  <!-- chaque section limite les assets autorisés -->
   <xs:complexType name="EffectPlacement">
     <xs:complexContent>
       <xs:restriction base="Placement">
@@ -136,23 +147,33 @@
     </xs:complexContent>
   </xs:complexType>
 
+  <!-- la direction du joueur au début de la partie -->
+  <xs:simpleType name="Direction">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="down"/>
+      <xs:enumeration value="left"/>
+      <xs:enumeration value="right"/>
+      <xs:enumeration value="up"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:complexType name="PlayerPlacement">
+    <xs:attribute name="asset" type="PlayerAsset" use="required"/>
+    <xs:attribute name="x" type="xs:nonNegativeInteger" use="required"/>
+    <xs:attribute name="y" type="xs:nonNegativeInteger" use="required"/>
+    <xs:attribute name="direction" type="Direction" default="down"/>
+  </xs:complexType>
+
+  <xs:complexType name="GuardPlacement">
     <xs:complexContent>
       <xs:restriction base="Placement">
-        <xs:attribute name="asset" type="PlayerAsset" use="required"/>
+        <xs:attribute name="asset" type="GuardAsset" use="required"/>
       </xs:restriction>
     </xs:complexContent>
-</xs:complexType>
-
-<xs:complexType name="GuardPlacement">
-  <xs:complexContent>
-    <xs:restriction base="Placement">
-      <xs:attribute name="asset" type="GuardAsset" use="required"/>
-    </xs:restriction>
-  </xs:complexContent>
-</xs:complexType>
+  </xs:complexType>
 
 
+  <!-- le gardien marche en ligne droite de (x, y) à (toX, toY) -->
   <xs:complexType name="Guard">
     <xs:complexContent>
       <xs:extension base="GuardPlacement">
@@ -164,7 +185,9 @@
 
 
 
+  <!-- une zone (Area) est un rectangle rempli avec le même asset : au lieu d'écrire chaque élément, on écrit une seule zone -->
 
+  <!-- l'asset est répété "columns" fois vers la droite et "rows" fois vers le bas à partir de (x, y) -->
   <xs:complexType name="Area">
     <xs:attribute name="asset" type="AssetName" use="required"/>
     <xs:attribute name="x" type="xs:nonNegativeInteger" use="required"/>
@@ -191,19 +214,23 @@
   </xs:complexType>
 
 
+  <!-- Les 8 éléments d'un étage -->
 
+  <!-- les dalles du sol -->
   <xs:complexType name="Ground">
     <xs:sequence>
       <xs:element name="area" type="GroundArea"  maxOccurs="unbounded"/>
     </xs:sequence>
   </xs:complexType>
 
+  <!-- les lumières -->
   <xs:complexType name="Effects">
     <xs:sequence>
-      <xs:element name="effect" type="EffectPlacement"  minOccurs="0" maxOccurs="unbounded"/> 
-    </xs:sequence>   
+      <xs:element name="effect" type="EffectPlacement"  minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
   </xs:complexType>
 
+  <!-- les murs -->
   <xs:complexType name="Walls">
     <xs:choice  maxOccurs="unbounded">
       <xs:element name="area" type="WallArea"/>
@@ -211,12 +238,14 @@
     </xs:choice>
   </xs:complexType>
 
+  <!-- les objets accrochés aux murs -->
   <xs:complexType name="WallObjects">
     <xs:sequence>
       <xs:element name="wallObject" type="WallObjectPlacement" minOccurs="0" maxOccurs="unbounded"/>
     </xs:sequence>
   </xs:complexType>
 
+  <!-- une salle -->
   <xs:complexType name="Room">
     <xs:sequence>
       <xs:element name="furniture" type="FurniturePlacement" minOccurs="0" maxOccurs="unbounded"/>
@@ -224,30 +253,33 @@
     <xs:attribute name="name" type="xs:string" use="required"/>
   </xs:complexType>
 
+  <!-- la liste des salles -->
   <xs:complexType name="Rooms">
     <xs:sequence>
       <xs:element name="room" type="Room"  maxOccurs="unbounded"/>
     </xs:sequence>
   </xs:complexType>
 
+  <!-- les meubles du couloir -->
   <xs:complexType name="Corridor">
     <xs:sequence>
       <xs:element name="furniture" type="FurniturePlacement" minOccurs="0" maxOccurs="unbounded"/>
     </xs:sequence>
   </xs:complexType>
 
+  <!-- les objets à ramasser -->
   <xs:complexType name="Items">
     <xs:sequence>
       <xs:element name="item" type="ItemPlacement" minOccurs="0" maxOccurs="unbounded"/>
     </xs:sequence>
   </xs:complexType>
 
+  <!-- le joueur et les gardiens -->
   <xs:complexType name="Characters">
     <xs:sequence>
       <xs:element name="player" type="PlayerPlacement" />
       <xs:element name="guard" type="Guard" minOccurs="0" maxOccurs="unbounded" />
     </xs:sequence>
   </xs:complexType>
-
 
 </xs:schema>

@@ -1,0 +1,69 @@
+@startuml sequence
+title UniScape - deroulement d'une session de jeu
+
+actor Joueur
+participant "MyGame" as Jeu
+participant "XMLUtils" as Val
+participant "XMLManager" as XM
+participant "LecteurAssets\n(XmlReader)" as Ass
+participant "SauvegardeDOM\n(DOM + XPath)" as DOM
+participant "Niveau" as Niv
+participant "Creature" as Cre
+participant "GestionnaireSauvegarde" as GS
+participant "Profile" as Pro
+participant "XSLT" as XSL
+database "xml/" as XML
+
+== Demarrage (LoadContent) ==
+Jeu -> Val : ValidateXmlFile(game.xsd, game.xml)
+Jeu -> XM : Load<GameSettings>(game.xml)
+Jeu -> Val : ValidateXmlFile(assets.xsd, assets.xml)
+Jeu -> Ass : Lire(assets.xml)
+loop pour chaque etage de game.xml
+  Jeu -> Val : ValidateXmlFile(floor.xsd, floor_n.xml)
+  Jeu -> XM : Load<Floor>(floor_n.xml)
+end
+
+== Menu ==
+Joueur -> Jeu : tape son nom, Entree
+alt fichier profil absent
+  Jeu -> GS : CreerProfil(nom)
+  GS -> XM : Save<Profile>(profiles/nom.xml)
+else fichier present
+  Jeu -> DOM : ProfilExiste(nom)  [XPath]
+end
+
+== Partie ==
+Jeu -> Niv : new Niveau(Floor 1)
+loop a chaque image (Update puis Draw)
+  Joueur -> Jeu : fleches / ZQSD, P, Echap
+  Jeu -> Niv : MettreAJour(dt, facteur)
+  Niv -> Cre : MettreAJour(dt, murs, centreJoueur)
+  Cre --> Niv : attrape ?
+  Niv --> Jeu : attrape
+  Jeu -> Niv : RamasserItems()
+  alt joueur sur les escaliers avec la cle
+    Jeu -> Niv : new Niveau(Floor 0)
+  end
+end
+
+alt attrape par un garde ou une camera
+  Jeu -> Jeu : etat = Perdu
+else sortie avec la cle
+  Jeu -> Jeu : etat = Gagne
+end
+
+== Fin de partie : sauvegarde ==
+Jeu -> GS : EnregistrerPartie(nom, MM:SS:fff, resultat)
+GS -> DOM : ProchainId(), AjouterPartie(...)  [DOM + Save]
+DOM -> XML : save.xml
+GS -> XM : Load<Profile>(profiles/nom.xml)
+XM --> GS : profil
+GS -> Pro : AjouterPartie(partie)
+GS -> XM : Save<Profile>(profiles/nom.xml)
+GS -> XSL : profile-html.xsl (playerName)  -> html/nom.html
+GS -> XSL : games-list.xsl  -> xml/games.xml
+GS -> XSL : highscores-html.xsl  -> html/highscores.html
+Jeu -> DOM : MeilleuresParties(10)  [XPath]
+Jeu -> Joueur : ecran de fin : temps, meilleures parties ; Entree = rejouer, Echap = menu
+@enduml

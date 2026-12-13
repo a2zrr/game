@@ -4,56 +4,92 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.univ-grenoble-alpes.fr/l3miage/game ../xsd/assets.xsd">
 
-    <!-- the width and height are equal to the picture size and the file is the image name  -->
-    <!-- we need to add the footprint-->
+    <!-- width et height = la taille de l'image , file = le nom de l'image -->
+    <!-- footprint = la zone de collision en pixels  à partir du coin en haut à gauche de l'image -->
+    <!-- un asset solide sans footprint utilise toute l'image comme zone de collision -->
+    <!-- le joueur et le gardien sont des planches de 4 images : une image fait 40 pixels de large (width / 4) -->
 
 
-    <!-- the player nd the guard -->
-    <asset name="player" file="player.png" width="160" height="56" />
-    <asset name="guard" file="guard.png" width="160" height="60" />
+    <!-- le joueur et le gardien -->
+    <asset name="player" file="player.png" width="160" height="56">
+        <footprint x="10" y="44" w="20" h="12"/>
+    </asset>
+    <asset name="guard" file="guard.png" width="160" height="60">
+        <footprint x="10" y="48" w="20" h="12"/>
+    </asset>
 
-    <!-- the items-->
+    <!-- les objets à ramasser -->
     <asset name="key" file="key.png" width="24" height="24"/>
     <asset name="coffee" file="coffee.png" width="24" height="28"/>
 
 
-    <!-- the floor assts -->
+    <!-- le sol -->
     <asset name="floor_corridor" file="floor_corridor.png" width="40" height="40"/>
     <asset name="floor_classroom" file="floor_classroom.png" width="40" height="40"/>
 
 
-    <!-- the wall  assets -->
+    <!-- les murs -->
     <asset name="wall_doorway" file="wall_doorway.png" width="40" height="60"/>
-    <asset name="wall_top" file="wall_top.png" width="40" height="40" solid="true" />
-    <asset name="wall_front" file="wall_front.png" width="40" height="60" solid="true" />
-    <asset name="wall_corner_inner_left" file="wall_corner_inner_left.png" width="40" height="60" solid="true" />
-    <asset name="wall_corner_inner_right" file="wall_corner_inner_right.png" width="40" height="60" solid="true" />
-    <asset name="wall_corner_outer_left" file="wall_corner_outer_left.png" width="40" height="60" solid="true" />
-    <asset name="wall_corner_outer_right" file="wall_corner_outer_right.png" width="40" height="60" solid="true" />
-    <asset name="wall_window" file="wall_window.png" width="40" height="60" solid="true" />
+    <asset name="wall_top" file="wall_top.png" width="40" height="40" solid="true">
+        <footprint x="0" y="0" w="40" h="40"/>
+    </asset>
+    <asset name="wall_front" file="wall_front.png" width="40" height="60" solid="true">
+        <footprint x="0" y="0" w="40" h="60"/>
+    </asset>
+    <asset name="wall_corner_inner_left" file="wall_corner_inner_left.png" width="40" height="60" solid="true">
+        <footprint x="0" y="0" w="40" h="60"/>
+    </asset>
+    <asset name="wall_corner_inner_right" file="wall_corner_inner_right.png" width="40" height="60" solid="true">
+        <footprint x="0" y="0" w="40" h="60"/>
+    </asset>
+    <asset name="wall_corner_outer_left" file="wall_corner_outer_left.png" width="40" height="60" solid="true">
+        <footprint x="0" y="0" w="40" h="60"/>
+    </asset>
+    <asset name="wall_corner_outer_right" file="wall_corner_outer_right.png" width="40" height="60" solid="true">
+        <footprint x="0" y="0" w="40" h="60"/>
+    </asset>
+    <asset name="wall_window" file="wall_window.png" width="40" height="60" solid="true">
+        <footprint x="0" y="0" w="40" h="60"/>
+    </asset>
 
 
-    <!-- the lights assets -->
+    <!-- les lumières -->
     <asset name="fx_camera_cone" file="fx_camera_cone.png" width="220" height="140" />
     <asset name="fx_flashlight_cone" file="fx_flashlight_cone.png" width="240" height="140" />
     <asset name="fx_lamp_pool" file="fx_lamp_pool.png" width="220" height="140" />
     <asset name="fx_moonlight" file="fx_moonlight.png" width="120" height="150" />
-    <asset name="fx_shadow_east" file="fx_shadow_east.png" width="24" height="40" />
-    <asset name="fx_shadow_south" file="fx_shadow_south.png" width="40" height="24" />
 
-    <!-- the wallObjects-->
+    <!-- les objets accrochés aux murs -->
     <asset name="board" file="board.png" width="160" height="40"/>
     <asset name="camera" file="camera.png" width="128" height="32"/>
 
-    <!-- furniture-->
-    <asset name="desk" file="desk.png" width="80" height="60" solid="true"/>
-    <asset name="teacher_desk" file="teacher_desk.png" width="120" height="60" solid="true"/>
-    <asset name="bookshelf" file="bookshelf.png" width="80" height="60" solid="true"/>
-    <asset name="lockers" file="lockers.png" width="40" height="70" solid="true"/>
-    <asset name="vending_machine" file="vending_machine.png" width="48" height="72" solid="true"/>
-    <asset name="plant" file="plant.png" width="32" height="48" solid="true"/>
-    <asset name="bin" file="bin.png" width="24" height="28" solid="true"/>
-    <asset name="bench" file="bench.png" width="80" height="40" solid="true"/>
+    <!-- les meubles -->
+    <asset name="desk" file="desk.png" width="80" height="60" solid="true">
+        <footprint x="4" y="30" w="74" h="28"/>
+    </asset>
+    <asset name="teacher_desk" file="teacher_desk.png" width="120" height="60" solid="true">
+        <footprint x="4" y="30" w="114" h="28"/>
+    </asset>
+    <asset name="bookshelf" file="bookshelf.png" width="80" height="60" solid="true">
+        <footprint x="0" y="0" w="80" h="60"/>
+    </asset>
+    <asset name="lockers" file="lockers.png" width="40" height="70" solid="true">
+        <footprint x="0" y="0" w="40" h="70"/>
+    </asset>
+    <asset name="vending_machine" file="vending_machine.png" width="48" height="72" solid="true">
+        <footprint x="0" y="0" w="48" h="72"/>
+    </asset>
+    <asset name="plant" file="plant.png" width="32" height="48" solid="true">
+        <footprint x="0" y="0" w="32" h="48"/>
+    </asset>
+    <asset name="bin" file="bin.png" width="24" height="28" solid="true">
+        <footprint x="0" y="0" w="24" h="28"/>
+    </asset>
+    <asset name="bench" file="bench.png" width="80" height="40" solid="true">
+        <footprint x="4" y="16" w="74" h="22"/>
+    </asset>
+
+    <!-- l'escalier et la sortie  -->
     <asset name="stairs" file="stairs.png" width="120" height="120"/>
     <asset name="exit" file="exit.png" width="120" height="100"/>
 </assets>

@@ -2,11 +2,11 @@
 <profile
     xmlns="http://www.univ-grenoble-alpes.fr/l3miage/game"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.univ-grenoble-alpes.fr/l3miage/game ../xsd/profile.xsd"
+    xsi:schemaLocation="http://www.univ-grenoble-alpes.fr/l3miage/game ../../xsd/profile.xsd"
 >
-  <player id="player-001">
+  <player id="player-Alex">
     <name>Alex</name>
-    <created>2026-11-26</created>
+    <created>2026-11-19</created>
   </player>
   
   <parties>
